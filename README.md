@@ -1,6 +1,6 @@
 # Arch-Hyprland: Dotfiles
 
-A minimal Hyprland configuration featuring a warm creamy yellow aesthetic, balanced with tasteful Gaussian blur and fine-grain noise.
+A minimal Hyprland configuration featuring warm creamy yellow aesthetics, balanced with tasteful Gaussian blur.
 
 ---
 
@@ -29,4 +29,6 @@ Here are some images showcasing the layout & functionality of my setup:
 ![swaync-waybar](./images/swaync.png)
 ![kitty](./images/kitty.png)
 ![wofi](./images/wofi.png)
+![bluetuith](./images/bluetuith.png)
+![clipse](./images/clipse_float.png)
 

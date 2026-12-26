@@ -114,6 +114,18 @@ source $ZSH/oh-my-zsh.sh
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 # Created by `pipx` on 2026-01-15 14:16:04
-export PATH="$PATH:/home/tanmayyy/.local/bin"
+export PATH="/home/tanmayyy/.local/bin:$PATH"
 export EDITOR="nvim"
 export VISUAL="nvim"
+
+# Add pyenv configuration here
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
+
+# Go environment setup
+export GOPATH="$HOME/go"
+export PATH="$PATH:$GOPATH/bin"
+
+# opencode
+export PATH=/home/tanmayyy/.opencode/bin:$PATH
