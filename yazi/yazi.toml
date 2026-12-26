@@ -1,32 +1,57 @@
-[manager]
+[mgr]
+linemode = "size_and_mtime"
 show_hidden = true
 
 [opener]
-
 nvim = [
-    { run = '${EDITOR:-nvim} "$@"', block = true, for = "linux", desc = "Neovim" },
+    { run = 'nvim %s', block = true, for = "linux", desc = "Neovim" },
 ]
 
-# Images
 edit = [
-	{ run = 'imv "$@"', block = true, for = "linux" },
+    { run = 'imv %s', orphan = true, for = "linux", desc = "Image Viewer" },
 ]
 
-# Videos
 play = [
-	{ run = 'mpv "$@"', orphan = true, for = "linux" },
+    { run = 'mpv %s', orphan = true, for = "linux", desc = "MPV" },
 ]
 
-# PDFs
 pdf = [
-	{ run = 'zathura "$@"', block = true, for = "linux" },
+    { run = 'zathura %s', orphan = true, for = "linux", desc = "Zathura" },
+]
+
+office = [
+    { run = 'libreoffice %s', orphan = true, for = "linux", desc = "LibreOffice" },
+]
+
+extract = [
+    { run = 'mkdir -p "${1%.*}" && unzip "$1" -d "${1%.*}"', desc = "Extract to subdirectory" },
+    { run = 'unzip "$1"', block = true, desc = "Extract here" }
+]
+
+archive_list = [
+    { run = 'atool -l "$@"', block = true, desc = "List contents" }
 ]
 
 [open]
 rules = [
-  { name = "*.{py,js,ts,tsx,jsx,json,jsonc,lua,sh,md,toml,conf}", use = "nvim" },
+  # Switched 'name' to 'url' globs for extension matching
+  { url = "*.{py,js,ts,tsx,jsx,json,jsonc,lua,sh,md,toml,conf}", use = "nvim" },
   { mime = "text/*", use = "nvim" },
-	{ mime = "image/*", use = "edit" },
-	{ mime = "video/*", use = "play" },
-	{ mime = "application/pdf", use = "pdf" },
+  { mime = "image/*", use = "edit" },
+  { mime = "video/*", use = "play" },
+  { mime = "application/pdf", use = "pdf" },
+  { url = "*.docx", use = "office" },
+  { mime = "application/zip", use = [ "extract", "archive_list" ] },
+  { url = "*.zip", use = [ "extract", "archive_list" ] },
+  { url = "*.tar.gz", use = [ "extract", "archive_list" ] },
+  { url = "*.{ppt,pptx,odp}", use = "office" },
+  { mime = "application/vnd.openxmlformats-officedocument.presentationml.presentation", use = "office" },
+  { mime = "application/vnd.ms-powerpoint", use = "office" },
+]
+
+[preview]
+rules = [
+    # Changed 'name' to 'name' glob strings or 'url' patterns depending on previewer rules
+    { name = "*.zip", run = "archive" },
+    { name = "*.tar.gz", run = "archive" }
 ]

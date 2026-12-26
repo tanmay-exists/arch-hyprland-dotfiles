@@ -1,62 +1,93 @@
 @import "/home/tanmayyy/.cache/wal/colors-waybar.css";
 
-/* General Waybar Styling */
+/* GLOBAL — exact text & icon sizes preserved */
 * {
     border: none;
-    font-family: "JetBrainsMono Nerd", sans-serif;
+    box-shadow: none;
+    font-family: "Sans-Serif";
+    font-size: 13.5px;
+    font-weight: 600;
 }
 
-#waybar {
-    background: transparent;
-    padding: 8px;
-}
-
+/* WAYBAR ROOT */
+#waybar,
 window#waybar {
-    background-color: transparent;
+    background: transparent;
+    box-shadow: none;
 }
 
-.modules-left,
-.modules-center,
+/* === THREE ISLANDS (0.9 OPACITY, ALIGNED TO OUTER WINDOW GAPS) === */
+.modules-left {
+    margin: 8px 8px 0px 12px;
+    padding: 4px 10px;
+    background: alpha(@background, 0.82);
+    border-radius: 10px;
+    border: 1px solid alpha(@color14, 0.35);
+    box-shadow: none;
+}
+
+.modules-center {
+    margin: 8px 8px 0px 8px;
+    padding: 4px 10px;
+    background: alpha(@background, 0.82);
+    border-radius: 10px;
+    border: 1px solid alpha(@color14, 0.35);
+    box-shadow: none;
+}
+
 .modules-right {
-    margin: 4px 4px 0px 4px;
+    margin: 8px 12px 0px 8px;
+    padding: 4px 10px;
+    background: alpha(@background, 0.82);
+    border-radius: 10px;
+    border: 1px solid alpha(@color14, 0.35);
+    box-shadow: none;
 }
 
-/* Workspace Buttons - Orange Slider Update */
+/* === PRONOUNCED SEPARATORS (|) === */
+#custom-sep {
+    color: alpha(@color15, 0.72);
+    padding: 0px 6px;
+    margin: 0px;
+    font-weight: 700;
+    background: transparent;
+    border: none;
+}
+
+/* === WORKSPACES === */
+#workspaces {
+    background: transparent;
+    margin: 0px;
+    padding: 0px;
+    border: none;
+}
+
 #workspaces button {
-    color: @color6;
-    background-color: alpha(@background, 0.75);
-    border: 2px solid transparent; /* The thickness of your border */
-    background-image: 
-        linear-gradient(alpha(@background, 0.80), alpha(@background, 0.80)), 
-        linear-gradient(45deg, @color3, @color1);
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
-    border-radius: 16px;
-    padding: 4px 12px;
-    margin: 2px 2px;
-    /* Smooth transition for the 'sliding' width effect */
-    transition: all 0.4s cubic-bezier(.55,-0.68,.48,1.68);
+    color: alpha(@color15, 0.75);
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 3px 10px;
+    margin: 1px 2px;
+    min-width: 22px;
+    box-shadow: none;
+    transition: all 0.2s ease;
 }
 
 #workspaces button:hover {
-    background-color: alpha(@color4, 0.2);
-    color: @color4;
+    color: @color15;
+    background: alpha(@color14, 0.18);
 }
 
 #workspaces button.active {
-    color: @background;
-    background: @color3; /* Vibrant Orange Slider */
-    border: 1px solid @color4;
-    min-width: 30px; /* Creates the expanded pill/slider look */
-    font-weight: bold;
+    color: @color0;
+    background: linear-gradient(120deg, @color13, @color14);
+    min-width: 28px;
+    padding: 3px 16px;
+    font-weight: 700;
 }
 
-#workspaces button.urgent {
-    background-color: @color1;
-    color: @color15;
-}
-
-/* All Modules Base Style */
+/* === CELLS INSIDE ISLANDS (NO BOXES OR BORDERS) === */
 #clock,
 #battery,
 #cpu,
@@ -69,19 +100,14 @@ window#waybar {
 #custom-power,
 #custom-notification,
 #power-profiles-daemon {
-    background-color: alpha(@background, 0.60);
-    color: @color6;
-    border: 2px solid transparent; /* The thickness of your border */
-    background-image: 
-        linear-gradient(alpha(@background, 0.80), alpha(@background, 0.80)), 
-        linear-gradient(45deg, @color3, @color1);
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
-    border-radius: 20px;
-    padding: 6px 16px;
-    margin: 2px 2px;
-    font-weight: 600;
-    transition: all 0.3s ease;
+    background: transparent;
+    color: @color15;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 4px 4px;
+    margin: 0px;
+    transition: color 0.2s ease;
 }
 
 #clock:hover,
@@ -92,106 +118,86 @@ window#waybar {
 #backlight:hover,
 #network:hover,
 #pulseaudio:hover,
-#custom-power:hover,
 #custom-notification:hover,
-#power-profiles-daemon:hover {
-    background-color: @color0;
-    /* border: 1px solid @color5; */
+#power-profiles-daemon:hover,
+#custom-power:hover {
+    background: transparent;
+    color: @color14;
+    box-shadow: none;
 }
 
-/* Clock Module */
+/* === COLOR TUNING FOR READABILITY === */
 #clock {
-    font-size: 14px;
-    padding: 6px 18px;
-    font-weight: 600;
+    color: @color13;
+    font-weight: 700;
 }
 
-/* Battery Module */
+#cpu {
+    color: @color15;
+}
+
+#memory {
+    color: @color14;
+}
+
+#temperature {
+    color: @color11;
+}
+
+#backlight {
+    color: @color12;
+}
+
 #battery {
-    font-size: 14px;
+    color: @color15;
 }
 
 #battery.charging {
-    color: @color6;
-    border-color: @color4;
+    color: @color13;
 }
 
-#battery.warning {
-    color: @color3;
-    border-color: @color3;
+#battery.warning:not(.charging) {
+    color: @color11;
 }
 
-#battery.critical {
-    color: @color3;
-    border-color: @color1;
+#battery.critical:not(.charging) {
+    color: @color9;
 }
 
-/* CPU and Memory */
-#cpu,
-#memory {
-    font-size: 14px;
-}
-
-/* Temperature */
-#temperature {
-    font-size: 14px;
-}
-
-#temperature.critical {
-    color: @color1;
-    border-color: @color1;
-}
-
-/* Backlight */
-#backlight {
-    font-size: 14px;
-}
-
-/* Network */
 #network {
-    font-size: 14px;
+    color: @color15;
 }
 
 #network.disconnected {
-    color: @color3;
+    color: @color9;
 }
 
-/* Pulseaudio */
 #pulseaudio {
-    font-size: 14px;
+    color: @color15;
 }
 
-#pulseaudio.muted {
-    color: @color6;
+#power-profiles-daemon {
+    color: @color11;
 }
 
-/* Custom Power Module */
+#custom-notification {
+    color: @color13;
+}
+
 #custom-power {
-    font-size: 16px;
-    padding: 6px 14px;
-    color: @color1;
-    border-color: @color1;
+    color: @color9;
+    font-size: 15px;
 }
 
-#custom-power:hover {
-    background-color: @color1;
-    color: @background;
-}
-
-/* Tray */
 #tray {
-    padding: 6px 12px;
+    padding: 4px 4px;
 }
 
 /* Tooltip */
 tooltip {
-    background-color: @background;
-    color: @color7;
-    border: 1px solid @color8;
-    border-radius: 12px;
-    padding: 8px 12px;
-}
-
-tooltip label {
-    color: @color7;
+    background: alpha(@background, 0.9);
+    color: @color15;
+    border-radius: 10px;
+    border: 1px solid @color14;
+    box-shadow: none;
 }

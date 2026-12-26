@@ -1,205 +1,344 @@
 @import "/home/tanmayyy/.cache/wal/colors-waybar.css";
 
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
 * {
-  font-family: "JetBrainsMono Nerd Font";
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
 }
 
-/* Acrylic Main Panel with Gradient Border */
+
+/* =========================================================
+   CONTROL CENTER
+   ========================================================= */
+
 .control-center {
-    background: alpha(@background, 0.15);
-    border-radius: 17px;
+    background: linear-gradient(
+        145deg,
+        #111111 0%,
+        #181818 50%,
+        #0d0d0d 100%
+    );
+
+    border-radius: 22px;
     margin: 10px;
-    padding: 10px;
+    padding: 14px;
 
-    /* Gradient Border Logic */
-    border: 2px solid transparent;
-    background-clip: padding-box, border-box;
-    background-origin: border-box; /* Changed to border-box for better alignment */
-    
-    background-image: 
-        linear-gradient(alpha(@background, 0.95), alpha(@background, 0.95)), /* Solid inner */
-        linear-gradient(45deg, @color3, @color1); /* High Contrast Orange & Green */
+    border: 1px solid alpha(@color15, 0.16);
+
+    box-shadow:
+        0 14px 40px alpha(@background, 0.85),
+        inset 0 1px 0 alpha(@color15, 0.04);
 }
 
-/* Media Player - Floating Glass Look */
+
+/* =========================================================
+   MPRIS
+   ========================================================= */
+
+/* MPRIS container */
 .widget-mpris {
-  background: alpha(@color0, 0.5);
-  padding: 12px;
-  margin: 15px;
-  border-radius: 18px;
-  border: 1px solid alpha(@color7, 0.1);
+    background: transparent;
+
+    padding: 0;
+    margin: 0 0 8px 0;
+
+    border: none;
 }
+
+
+/*
+ * IMPORTANT:
+ *
+ * SwayNC places the album artwork as a Picture behind
+ * the mpris-overlay.
+ *
+ * We DO NOT hide the background widget because doing so
+ * can interfere with the MPRIS controls.
+ *
+ * Instead, the overlay is made completely opaque.
+ */
+
+
+/* Actual player card */
+.widget-mpris-player {
+    background: #202020;
+
+    padding: 0;
+    margin: 4px 0;
+
+    border-radius: 16px;
+
+    border: 1px solid alpha(@color15, 0.12);
+
+    box-shadow:
+        0 4px 14px alpha(@background, 0.35),
+        inset 0 1px 0 alpha(@color15, 0.035);
+
+    overflow: hidden;
+}
+
+
+/* Cover the album-art background completely */
+.widget-mpris-player .mpris-overlay {
+    background: linear-gradient(
+        145deg,
+        #292929 0%,
+        #212121 48%,
+        #181818 100%
+    );
+
+    padding: 12px;
+
+    border-radius: 16px;
+}
+
+
+/* =========================================================
+   ALBUM ART
+   ========================================================= */
+
+.widget-mpris-album-art {
+    -gtk-icon-size: 82px;
+
+    min-width: 82px;
+    min-height: 82px;
+
+    margin: 0 12px 0 0;
+
+    border-radius: 13px;
+
+    background: transparent;
+}
+
+
+/* =========================================================
+   SONG INFORMATION
+   ========================================================= */
 
 .widget-mpris-title {
-  color: @color15;
-  font-size: 1.1rem;
-  font-weight: bold;
+    background: transparent;
+
+    color: @color13;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    margin-bottom: 3px;
 }
 
 .widget-mpris-subtitle {
-  color: alpha(@color7, 0.7);
+    background: transparent;
+
+    color: alpha(@color15, 0.65);
+
+    font-size: 12px;
+    font-weight: 500;
 }
 
-/* Header Title */
+
+/* =========================================================
+   MEDIA CONTROLS
+   ========================================================= */
+
+.widget-mpris-player button {
+    background: alpha(#ffffff, 0.035);
+
+    color: alpha(@color15, 0.72);
+
+    border: 1px solid alpha(#ffffff, 0.06);
+
+    border-radius: 50%;
+
+    min-width: 30px;
+    min-height: 30px;
+
+    padding: 5px;
+}
+
+.widget-mpris-player button:hover {
+    background: alpha(@color13, 0.12);
+
+    color: @color13;
+
+    border-color: alpha(@color13, 0.18);
+}
+
+.widget-mpris-player button:active {
+    background: alpha(@color13, 0.20);
+}
+
+.widget-mpris-player button:disabled {
+    color: alpha(@color15, 0.25);
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
 .widget-title {
-  background: transparent;
-  color: @color15;
-  margin: 10px;
+    background: transparent;
+
+    color: @color13;
+
+    margin: 6px 4px 10px 4px;
+    padding: 0;
+}
+
+.widget-title > label {
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .widget-title button {
-  background: alpha(@color8, 0.15);
-  color: @color15;
-  border-radius: 12px;
-  padding: 8px 16px;
-  border: 1px solid alpha(@color7, 0.2);
+    background: linear-gradient(
+        145deg,
+        #252525,
+        #1b1b1b
+    );
+
+    color: alpha(@color15, 0.68);
+
+    border: 1px solid alpha(@color8, 0.14);
+
+    border-radius: 10px;
+
+    padding: 6px 11px;
 }
 
 .widget-title button:hover {
-  background: alpha(@color5, 0.4);
-  border: 1px solid @color5;
+    background: alpha(@color13, 0.09);
+
+    color: @color13;
+
+    border-color: alpha(@color13, 0.22);
 }
 
-/* DND Toggle */
-.widget-dnd {
-  background: alpha(@color8, 0.1);
-  border-radius: 12px;
-  margin: 5px 15px;
-  padding: 10px 20px;
-  color: @color7;
-  border: 1px solid alpha(@color7, 0.1);
+
+/* =========================================================
+   BACKLIGHT
+   ========================================================= */
+
+.widget-backlight {
+    background: linear-gradient(
+        145deg,
+        #242424,
+        #191919
+    );
+
+    padding: 9px 14px;
+    margin: 4px 0 10px 0;
+
+    border-radius: 13px;
+
+    border: 1px solid alpha(@color8, 0.13);
 }
 
-.widget-dnd > switch {
-  background: alpha(@color8, 0.3);
-  border: 1px solid alpha(@color7, 0.2);
+.widget-backlight label {
+    color: @color12;
+
+    font-size: 16px;
+
+    margin-right: 8px;
 }
 
-.widget-dnd > switch:checked {
-  background: @color5;
+.widget-backlight highlight {
+    background: @color12;
+
+    border-radius: 6px;
 }
 
-/* Quick Settings Buttons - Large, Equal Spacing */
-.widget-buttons-grid {
-  padding: 15px;
-  margin: 5px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-gap: 8px;
-  justify-items: center;
+.widget-backlight trough {
+    background: alpha(@color8, 0.18);
+
+    min-height: 6px;
+
+    border-radius: 6px;
 }
 
-.widget-buttons-grid > button {
-    background: alpha(@color8, 0.15);
-    border-radius: 50%;
-    padding: 25px;
-    font-size: 28px;
-    color: @color7;
-    
-    /* Apply the Orange-Green border here too */
-    border: 2px solid transparent;
-    background-clip: padding-box, border-box;
-    background-origin: border-box;
-    background-image: 
-        linear-gradient(alpha(@color0, 0.8), alpha(@color0, 0.8)), 
-        linear-gradient(45deg, @color3, @color1);
-    
-    width: 90px;
-    height: 90px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.widget-buttons-grid > button:hover {
-    background-image: 
-        linear-gradient(@color3, @color3), 
-        linear-gradient(45deg, @color3, @color1);
-    color: @background;
-    transform: scale(1.1);
-}
-
-.widget-buttons-grid > button:active {
-  transform: scale(0.95);
-}
-
-/* Sliders - Vibrant Green Fill */
-.widget-volume, .widget-backlight {
-  background: alpha(@color8, 0.1);
-  padding: 10px 20px;
-  margin: 8px 15px;
-  border-radius: 15px;
-  border: 1px solid alpha(@color7, 0.1);
-}
-
-.widget-volume label, .widget-backlight label {
-  font-size: 20px;
-  color: @color15;
-  margin-right: 12px;
-}
-
-.widget-volume scale, .widget-backlight scale {
-  color: @color7;
-}
-
-.widget-volume trough, .widget-backlight trough {
-  background: alpha(@color8, 0.3);
-  min-height: 8px;
-  border-radius: 8px;
-}
-
-.widget-volume highlight, .widget-backlight highlight {
-    background: @color3; /* Orange fill to match border */
-    border-radius: 8px;
-}
-
-.widget-volume slider, .widget-backlight slider {
+.widget-backlight slider {
     background: @color15;
-    box-shadow: 0 0 10px alpha(@color3, 0.5);
-    border: 2px solid @color1; /* Green border on the slider knob */
+
+    min-width: 13px;
+    min-height: 13px;
+
     border-radius: 50%;
-    min-width: 18px;
-    min-height: 18px;
+
+    border: 1px solid alpha(@color12, 0.40);
 }
 
-/* Notifications - Acrylic Cards with More Noise */
+
+/* =========================================================
+   NOTIFICATIONS
+   ========================================================= */
+
 .notification {
-  background: alpha(@color8, 0.9);
-  border-radius: 16px;
-  margin: 10px;
-  border: 1px solid alpha(@color7, 0.1);
+    background: linear-gradient(
+        145deg,
+        #222222,
+        #181818
+    );
+
+    border-radius: 14px;
+
+    margin: 6px 0;
+    padding: 2px;
+
+    border: 1px solid alpha(@color8, 0.13);
 }
 
 .notification:hover {
-  background: alpha(@color8, 0.2);
-  border: 1px solid alpha(@color5, 0.3);
-}
+    background: linear-gradient(
+        145deg,
+        #292929,
+        #1c1c1c
+    );
 
-.notification-content {
-  color: @color7;
+    border-color: alpha(@color13, 0.20);
 }
 
 .summary {
-  color: @color15;
-  font-weight: bold;
+    background: transparent;
+
+    color: @color13;
+
+    font-weight: 700;
 }
 
 .body {
-  color: @color7;
+    background: transparent;
+
+    color: alpha(@color15, 0.78);
+
+    font-weight: 500;
 }
 
-/* Scrollbar */
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
 scrollbar {
-  background: transparent;
-  border-radius: 12px;
+    background: transparent;
 }
 
 scrollbar slider {
-  background: alpha(@color7, 0.3);
-  border-radius: 12px;
+    background: alpha(@color14, 0.16);
+
+    border-radius: 10px;
+
+    min-width: 5px;
 }
 
 scrollbar slider:hover {
-  background: alpha(@color7, 0.5);
+    background: alpha(@color13, 0.32);
 }
